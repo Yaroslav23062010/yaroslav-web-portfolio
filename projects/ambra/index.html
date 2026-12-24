@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0805">
+  <meta name="description" content="Амбра, кофейня с собственной обжаркой. Десять напитков, от короткого эспрессо до гляссе с пломбиром.">
+  <title>Амбра. Кофейня и обжарка</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" href="./assets/fonts/nunito-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./typography.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="./paths.js" defer></script>
+  <script src="./tunnel.js?v=2" defer></script>
+  <script src="./glow.js" defer></script>
+  <script src="./roast.js" defer></script>
+<link rel="stylesheet" href="./coffee-order.css?v=2">
+<script src="./telegram-client.js?v=1" defer></script>
+<script src="./coffee-order.js?v=2" defer></script>
+</head>
+<body>
+  <div class="paths-wrap" aria-hidden="true"><canvas class="paths"></canvas></div>
+
+  <a class="skip" href="#contents">К оглавлению</a>
+
+  <header class="topbar">
+    <a class="brand" href="#menu" data-nav>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-opacity=".35"/><ellipse cx="16" cy="16" rx="7" ry="10" transform="rotate(28 16 16)" fill="currentColor"/><path d="M12.6 8.6c3.6 3.4 3.2 11.4 6.8 14.8" stroke="#0e0805" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <span>Амбра</span>
+    </a>
+    <nav class="dots" aria-label="Разделы">
+      <a href="#menu" data-nav data-dot="menu" aria-current="true"><span class="n">01</span><span class="l">Меню</span></a>
+      <a href="#contents" data-nav data-dot="contents"><span class="n">02</span><span class="l">Оглавление</span></a>
+      <a href="#roast" data-nav data-dot="roast"><span class="n">03</span><span class="l">Обжарка</span></a>
+      <a href="#about" data-nav data-dot="about"><span class="n">04</span><span class="l">О нас</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="menu" class="stage" aria-label="Меню, десять напитков">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="ring ring-a" aria-hidden="true"></div>
+      <div class="ring ring-b" aria-hidden="true"></div>
+
+      <div class="stage-title" data-title>
+        <p class="eyebrow">Кофейня и обжарка</p>
+        <h1>Глоток<br><em>тепла.</em></h1>
+        <p class="lede">Крути колесо мыши или веди пальцем: чашки полетят навстречу. Нажми на любую, чтобы узнать, что внутри.</p>
+        <button type="button" class="pill pill-solid" data-coffee-order aria-haspopup="dialog">Заказать кофе ↗</button>
+        <button type="button" class="pill pill-solid" data-show-menu>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 13h6v6H4zM14 13h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Все напитки списком
+        </button>
+      </div>
+
+      <div class="stage-layer" data-layer></div>
+
+      <a class="stage-next" href="#contents" data-nav>
+        <span>Оглавление</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <section id="contents" class="contents" aria-labelledby="contents-title">
+      <div class="glow-host" data-glow aria-hidden="true"><canvas></canvas></div>
+
+      <div class="contents-inner">
+        <div class="contents-copy">
+          <p class="eyebrow">Оглавление</p>
+          <h2 id="contents-title" class="wordmark">Амбра</h2>
+          <p class="lede">Небольшая кофейня с собственной обжаркой. Жарим понемногу и часто, поэтому в чашке всегда свежее зерно.</p>
+
+          <ol class="toc">
+            <li>
+              <a href="#menu" data-nav>
+                <span class="toc-n">01</span>
+                <span class="toc-t">Меню</span>
+                <span class="toc-d">Десять напитков <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="#roast" data-nav>
+                <span class="toc-n">02</span>
+                <span class="toc-t">Обжарка и зерно</span>
+                <span class="toc-d">Читать <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="#about" data-nav>
+                <span class="toc-n">03</span>
+                <span class="toc-t">О нас</span>
+                <span class="toc-d">Атмосфера и адрес <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <figure class="cup">
+        <div class="cup-art">
+          <img src="./assets/cup.webp" alt="Бумажный стаканчик кофейни «Амбра»" width="1300" height="1190">
+          <div class="cup-print" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="7" ry="10" transform="rotate(28 16 16)" fill="currentColor"/><path d="M12.6 8.6c3.6 3.4 3.2 11.4 6.8 14.8" stroke="#e9dcc6" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            <span class="cup-name">Амбра</span>
+            <span class="cup-sub">кофейня · обжарка</span>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="roast" class="roast" aria-label="Обжарка и зерно">
+          <section class="r-hero">
+      <div class="r-hero-copy">
+        <p class="eyebrow">Обжарка и зерно</p>
+        <h2 class="r-title">От зелёного зерна <em>до тёплой чашки</em></h2>
+        <p class="lede">Прежде чем попасть в чашку, зерно проводит годы на склоне горы, недели под солнцем и четырнадцать минут в барабане нашего ростера. Рассказываем, что происходит на каждом шаге и почему мы жарим понемногу.</p>
+      </div>
+
+      <figure class="r-beans">
+        <div class="r-beans-art">
+          <img src="./assets/cut/beans-roast.webp" alt="Пять зёрен кофе в ряд: зелёное, после сушки, карамельное, после первого крэка и готовое" width="1672" height="941">
+          <ol class="r-beans-marks">
+            <li style="--x:12.7%;--y:87%"><b>1</b><span>Зелёное</span></li>
+            <li style="--x:31.1%;--y:80%"><b>2</b><span>Сушка</span></li>
+            <li style="--x:49.9%;--y:72%"><b>3</b><span>Карамель</span></li>
+            <li style="--x:68.8%;--y:61.5%"><b>4</b><span>Первый крэк</span></li>
+            <li style="--x:87.4%;--y:52%"><b>5</b><span>Готово</span></li>
+          </ol>
+        </div>
+        <figcaption class="r-beans-legend">
+          <span><b>1</b> Зелёное</span><span><b>2</b> Сушка</span><span><b>3</b> Карамель</span><span><b>4</b> Первый крэк</span><span><b>5</b> Готово</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="r-block reveal" id="origin" aria-labelledby="origin-title">
+      <header class="r-head">
+        <span class="r-num">01</span>
+        <h2 id="origin-title">Откуда зерно</h2>
+        <p>Мы покупаем зелёное зерно небольшими лотами у импортёров, которые знают ферму по имени. Сейчас в работе четыре происхождения, и у каждого свой характер.</p>
+      </header>
+
+      <div class="origins" data-origins>
+        <button type="button" class="origins-open" data-origins-open aria-expanded="false" aria-controls="origins-grid">
+          <span class="origins-pulse" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Узнать страну
+        </button>
+
+        <div class="origins-grid" id="origins-grid" data-origins-grid>
+          <article class="origin" style="--i:0;--r:-9deg">
+            <p class="origin-region">Иргачеффе</p>
+            <h3>Эфиопия</h3>
+            <p class="origin-text">Родина кофе. Зерно растёт на маленьких семейных участках в тени лесных деревьев, и в чашке цветы слышны раньше, чем сам кофе.</p>
+            <dl>
+              <div><dt>Высота</dt><dd>1900–2200 м</dd></div>
+              <div><dt>Обработка</dt><dd>Мытая</dd></div>
+            </dl>
+            <ul class="chips"><li>жасмин</li><li>бергамот</li><li>лимонная цедра</li></ul>
+            <p class="origin-use">Для воронки и фильтра</p>
+          </article>
+
+          <article class="origin" style="--i:1;--r:-3deg">
+            <p class="origin-region">Уила</p>
+            <h3>Колумбия</h3>
+            <p class="origin-text">Два урожая в год и горный климат: днём тепло, ночью прохладно. Зерно зреет медленно и набирает сладость. Понятный вкус, который любят все.</p>
+            <dl>
+              <div><dt>Высота</dt><dd>1600–1900 м</dd></div>
+              <div><dt>Обработка</dt><dd>Мытая</dd></div>
+            </dl>
+            <ul class="chips"><li>красное яблоко</li><li>карамель</li><li>какао</li></ul>
+            <p class="origin-use">Для эспрессо и напитков с молоком</p>
+          </article>
+
+          <article class="origin" style="--i:2;--r:3deg">
+            <p class="origin-region">Серрадо-Минейро</p>
+            <h3>Бразилия</h3>
+            <p class="origin-text">Зерно сохнет прямо в ягоде под солнцем и забирает её сладость. Низкая кислотность и плотное тело: основа нашей эспрессо-смеси.</p>
+            <dl>
+              <div><dt>Высота</dt><dd>1000–1200 м</dd></div>
+              <div><dt>Обработка</dt><dd>Натуральная</dd></div>
+            </dl>
+            <ul class="chips"><li>фундук</li><li>молочный шоколад</li><li>жареный орех</li></ul>
+            <p class="origin-use">Основа эспрессо-смеси</p>
+          </article>
+
+          <article class="origin" style="--i:3;--r:9deg">
+            <p class="origin-region">Ньери</p>
+            <h3>Кения</h3>
+            <p class="origin-text">Красные вулканические почвы дают зерну яркую, сочную кислотность. Кофе, который хочется пить, как холодный ягодный сок.</p>
+            <dl>
+              <div><dt>Высота</dt><dd>1700–1900 м</dd></div>
+              <div><dt>Обработка</dt><dd>Мытая</dd></div>
+            </dl>
+            <ul class="chips"><li>чёрная смородина</li><li>грейпфрут</li><li>тростниковый сахар</li></ul>
+            <p class="origin-use">Для фильтра и айс-напитков</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-block reveal" aria-labelledby="roast-title">
+      <header class="r-head">
+        <span class="r-num">02</span>
+        <h2 id="roast-title">Четырнадцать минут в барабане</h2>
+        <p>Обжарка похожа на короткую историю с завязкой, кульминацией и развязкой. Пять килограммов зелёного зерна, барабан, огонь и внимательный обжарщик с секундомером.</p>
+      </header>
+
+      <ol class="timeline">
+        <li class="has-bean" style="--c:#8f9c62">
+          <img class="t-bean" src="./assets/cut/t-green.webp" alt="" width="44" height="44">
+          <div class="t-meta"><span class="t-time">0:00</span><span class="t-temp">200 °C</span></div>
+          <h3>Загрузка</h3>
+          <p>Зелёное зерно падает в разогретый барабан. Пока оно пахнет сеном и горохом, и ничто не выдаёт в нём будущий кофе.</p>
+        </li>
+        <li class="has-bean" style="--c:#c9b27a">
+          <img class="t-bean" src="./assets/cut/t-dry.webp" alt="" width="44" height="44">
+          <div class="t-meta"><span class="t-time">0:00–4:30</span><span class="t-temp">до 160 °C</span></div>
+          <h3>Сушка</h3>
+          <p>Из зерна уходит влага. Цвет меняется с зелёного на соломенный, а в воздухе появляется запах свежего хлеба.</p>
+        </li>
+        <li class="has-bean" style="--c:#b8783e">
+          <img class="t-bean" src="./assets/cut/t-light.webp" alt="" width="44" height="44">
+          <div class="t-meta"><span class="t-time">4:30–8:00</span><span class="t-temp">160–190 °C</span></div>
+          <h3>Реакция Майяра</h3>
+          <p>Сахара и аминокислоты превращаются в сотни ароматов: карамель, орех, тёплая выпечка. Зерно темнеет до цвета корицы.</p>
+        </li>
+        <li class="has-bean" style="--c:#7a4120">
+          <img class="t-bean" src="./assets/cut/t-medium.webp" alt="" width="44" height="44">
+          <div class="t-meta"><span class="t-time">≈ 8:30</span><span class="t-temp">≈ 196 °C</span></div>
+          <h3>Первый крэк</h3>
+          <p>Зерно щёлкает, как попкорн: пар внутри разрывает его изнутри. С этого щелчка кофе становится кофе.</p>
+        </li>
+        <li class="has-bean" style="--c:#5a2d16">
+          <img class="t-bean" src="./assets/cut/t-dark.webp" alt="" width="44" height="44">
+          <div class="t-meta"><span class="t-time">8:30–10:30</span><span class="t-temp">196–210 °C</span></div>
+          <h3>Развитие</h3>
+          <p>Самые важные две минуты. Чуть дольше — больше тела и шоколада. Чуть меньше — ярче кислотность и фрукты. Здесь решается характер партии.</p>
+        </li>
+        <li style="--c:#3b1d0e">
+          <div class="t-meta"><span class="t-time">10:30–14:00</span><span class="t-temp">до 30 °C</span></div>
+          <h3>Остывание</h3>
+          <p>Зерно высыпается в лоток и за несколько минут остывает под потоком воздуха, чтобы не дожариться в собственном тепле.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="r-block reveal" aria-labelledby="level-title">
+      <header class="r-head">
+        <span class="r-num">03</span>
+        <h2 id="level-title">Степень обжарки</h2>
+        <p>Одно и то же зерно может звучать совсем по-разному. Передвинь бегунок: всё решает, где мы остановим обжарку.</p>
+      </header>
+
+      <div class="pick" data-pick data-level="1">
+        <div class="pick-scale">
+          <input class="pick-range" type="range" min="0" max="100" step="1" value="50"
+                 aria-label="Степень обжарки" aria-valuetext="Средняя" data-pick-range>
+          <div class="pick-ticks">
+            <button type="button" data-pick-to="0">Светлая</button>
+            <button type="button" data-pick-to="50">Средняя</button>
+            <button type="button" data-pick-to="100">Тёмная</button>
+          </div>
+        </div>
+
+        <div class="pick-panels">
+          <article class="pick-panel" data-level="0">
+            <div class="pick-bean" style="--bx:50.8%;--by:46.3%" aria-hidden="true">
+              <img src="./assets/cut/roast-light.webp" alt="">
+            </div>
+            <div class="pick-copy">
+              <p class="pick-tone">Цвет корицы</p>
+              <h3>Светлая</h3>
+              <p>Снимаем зерно вскоре после первого крэка. Оно сохраняет всё, что ему дала земля: яркую кислотность, цветы и фрукты. Чашка лёгкая и прозрачная, почти чайная.</p>
+              <dl class="pick-facts">
+                <div><dt>Снимаем при</dt><dd>200 °C</dd></div>
+                <div><dt>Время</dt><dd>9:30</dd></div>
+                <div><dt>Потеря веса</dt><dd>12%</dd></div>
+              </dl>
+              <ul class="meters">
+                <li><span>Кислотность</span><i role="img" aria-label="9 из 10"><b style="--v:90%"></b></i></li>
+                <li><span>Сладость</span><i role="img" aria-label="5 из 10"><b style="--v:55%"></b></i></li>
+                <li><span>Горечь</span><i role="img" aria-label="2 из 10"><b style="--v:15%"></b></i></li>
+                <li><span>Тело</span><i role="img" aria-label="3 из 10"><b style="--v:35%"></b></i></li>
+              </ul>
+              <ul class="chips"><li>цветы</li><li>цитрус</li><li>красные ягоды</li></ul>
+              <p class="pick-use">Для воронки, аэропресса и холодного заваривания</p>
+            </div>
+          </article>
+
+          <article class="pick-panel is-active" data-level="1">
+            <div class="pick-bean" style="--bx:74.1%;--by:34.8%" aria-hidden="true">
+              <img src="./assets/cut/roast-medium.webp" alt="">
+            </div>
+            <div class="pick-copy">
+              <p class="pick-tone">Цвет молочного шоколада</p>
+              <h3>Средняя <span class="badge">Чаще всего</span></h3>
+              <p>Даём зерну ещё пару минут развития. Кислотность смягчается, сахара карамелизуются, и вкус собирается в баланс: сладко, округло, с долгим послевкусием. Так мы жарим почти всё.</p>
+              <dl class="pick-facts">
+                <div><dt>Снимаем при</dt><dd>210 °C</dd></div>
+                <div><dt>Время</dt><dd>10:30</dd></div>
+                <div><dt>Потеря веса</dt><dd>14%</dd></div>
+              </dl>
+              <ul class="meters">
+                <li><span>Кислотность</span><i role="img" aria-label="5 из 10"><b style="--v:55%"></b></i></li>
+                <li><span>Сладость</span><i role="img" aria-label="8 из 10"><b style="--v:85%"></b></i></li>
+                <li><span>Горечь</span><i role="img" aria-label="4 из 10"><b style="--v:40%"></b></i></li>
+                <li><span>Тело</span><i role="img" aria-label="7 из 10"><b style="--v:70%"></b></i></li>
+              </ul>
+              <ul class="chips"><li>карамель</li><li>орех</li><li>молочный шоколад</li></ul>
+              <p class="pick-use">Для эспрессо и напитков с молоком</p>
+            </div>
+          </article>
+
+          <article class="pick-panel" data-level="2">
+            <div class="pick-bean" style="--bx:97%;--by:23.2%" aria-hidden="true">
+              <img src="./assets/cut/roast-dark.webp" alt="">
+            </div>
+            <div class="pick-copy">
+              <p class="pick-tone">Цвет горького шоколада, масляный блеск</p>
+              <h3>Тёмная</h3>
+              <p>Ведём обжарку почти до второго крэка. На поверхность выходят масла, кислотность уходит, а вперёд выходят горечь и плотное тело. Характер зерна прячется за вкусом самой обжарки.</p>
+              <dl class="pick-facts">
+                <div><dt>Снимаем при</dt><dd>218 °C</dd></div>
+                <div><dt>Время</dt><dd>12:00</dd></div>
+                <div><dt>Потеря веса</dt><dd>17%</dd></div>
+              </dl>
+              <ul class="meters">
+                <li><span>Кислотность</span><i role="img" aria-label="2 из 10"><b style="--v:15%"></b></i></li>
+                <li><span>Сладость</span><i role="img" aria-label="4 из 10"><b style="--v:40%"></b></i></li>
+                <li><span>Горечь</span><i role="img" aria-label="9 из 10"><b style="--v:90%"></b></i></li>
+                <li><span>Тело</span><i role="img" aria-label="9 из 10"><b style="--v:90%"></b></i></li>
+              </ul>
+              <ul class="chips"><li>тёмный шоколад</li><li>жжёный сахар</li><li>лёгкий дымок</li></ul>
+              <p class="pick-use">По особому запросу</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-block r-fresh reveal" aria-labelledby="fresh-title">
+      <header class="r-head">
+        <span class="r-num">04</span>
+        <h2 id="fresh-title">Почему понемногу</h2>
+      </header>
+
+      <blockquote class="r-quote">
+        <p>Кофе — свежий продукт, как хлеб. Он раскрывается через несколько дней после обжарки и тихо выдыхается через месяц. Поэтому мы жарим маленькими партиями и не храним зерно впрок.</p>
+      </blockquote>
+
+      <dl class="stats">
+        <div><dt>одна партия</dt><dd>5 кг</dd></div>
+        <div><dt>обжарки в неделю</dt><dd>2</dd></div>
+        <div><dt>от загрузки до остывания</dt><dd>14 мин</dd></div>
+        <div><dt>максимум на полке</dt><dd>30 дней</dd></div>
+      </dl>
+
+      <p class="r-note">После обжарки зерну нужно отдохнуть, чтобы вышел лишний углекислый газ: для фильтра хватает трёх–пяти дней, для эспрессо — семи–десяти. Поэтому в чашке у нас всегда зерно в лучшей форме.</p>
+    </section>
+
+    <section class="r-cta reveal">
+      <h2>Теперь — в чашку</h2>
+      <p>Всё, о чём здесь написано, можно попробовать. Десять напитков, от короткого эспрессо до гляссе с пломбиром.</p>
+      <div class="r-actions">
+        <a class="btn btn-primary" href="#menu" data-open-drinks>Смотреть меню</a>
+        <a class="btn" href="#contents">К оглавлению</a>
+      </div>
+    </section>
+
+    </section>
+
+    <section id="about" class="roast about" aria-label="О нас">
+          <section class="a-hero">
+      <p class="eyebrow">О нас</p>
+      <h2 class="r-title">Тёплое место, <em>где пахнет обжаркой</em></h2>
+      <p class="lede">Небольшой зал с деревом, зеленью и ростером у окна. Сюда заходят за утренним эспрессо, задерживаются с книгой и уносят домой пачку свежего зерна.</p>
+    </section>
+
+    <section class="r-block reveal" aria-labelledby="space-title">
+      <header class="r-head">
+        <span class="r-num">01</span>
+        <h2 id="space-title">Атмосфера</h2>
+        <p>Мы хотели сделать кофейню, в которой не хочется торопиться: тёплый свет, тихая музыка и запах кофе, который встречает ещё на пороге.</p>
+      </header>
+
+
+
+      <ul class="perks">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 4.5 5 9a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5.5C10 8 10.5 9.5 12 10c0-2.5-.5-4.5 0-7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <b>Ростер прямо в зале</b>
+          <span>Дважды в неделю слышно, как щёлкает зерно, и пахнет на всю улицу.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>
+          <b>Wi‑Fi и розетки</b>
+          <span>У большинства столов. Работайте сколько нужно, никто не поторопит.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.5" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <b>Можно с собакой</b>
+          <span>У входа миска с водой, а для самых вежливых — печенье.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <b>Зерно с собой</b>
+          <span>Смелем под вашу турку, гейзер или воронку прямо при вас.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="r-block reveal" id="find" aria-labelledby="find-title">
+      <header class="r-head">
+        <span class="r-num">02</span>
+        <h2 id="find-title">Как нас найти</h2>
+        <p>Пять минут пешком от метро. Ищите тёплый свет в окне и запах свежей обжарки.</p>
+      </header>
+
+      <div class="find">
+        <div class="find-card">
+          <dl class="find-list">
+            <div>
+              <dt>Адрес</dt>
+              <dd>ул. Пушкинская, 12<span>Вход со двора, у двери вывеска «Амбра»</span></dd>
+            </div>
+            <div>
+              <dt>Часы работы</dt>
+              <dd>Пн–Пт 8:00–21:00<span>Сб–Вс 9:00–22:00</span></dd>
+            </div>
+            <div>
+              <dt>Телефон</dt>
+              <dd><a class="find-tel" href="tel:+79165468677">+7 (916) 546-86-77</a><span>Звоните, если хотите забронировать стол</span></dd>
+            </div>
+            <div>
+              <dt>Соцсети</dt>
+              <dd>@ambra.coffee<span>Telegram и Instagram: новые партии и события</span></dd>
+            </div>
+          </dl>
+          <div class="r-actions find-actions">
+            <a class="btn btn-primary" href="tel:+79165468677">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.6.4 1.3 3.6-1.8 1.4a12 12 0 0 0 6.4 6.4l1.4-1.8 3.6 1.3.4 2.6c-.2 1.4-1.4 2.4-2.8 2.4A15.8 15.8 0 0 1 4.2 6.3c0-1.4 1-2.6 2.4-2.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              Позвонить
+            </a>
+            <a class="btn" href="#menu" data-open-drinks>Смотреть меню</a><button class="btn btn-primary" type="button" data-coffee-order aria-haspopup="dialog">Оформить демо-заказ ↗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </section>
+  </main>
+
+  <footer class="r-foot">
+    <span>Амбра · кофейня и обжарка</span>
+    <span class="r-foot-links"><a href="#roast">Обжарка и зерно</a> · <a href="#about">О нас</a></span>
+  </footer>
+<dialog id="coffee-order" class="coffee-order" aria-labelledby="coffee-order-title"><button type="button" class="order-close" data-order-close aria-label="Закрыть заказ">×</button><h2 id="coffee-order-title">Ваш кофе — в пару кликов.</h2><p>Рабочий показ для портфолио: заказ придёт автору в Telegram. Настоящая покупка не создаётся, оплата не нужна.</p><form id="coffee-order-form"><div class="order-row"><label>Напиток<select name="item"><option value="espresso" >Эспрессо · 180 ₽</option><option value="americano" >Американо · 190 ₽</option><option value="cappuccino" >Капучино · 240 ₽</option><option value="latte" selected>Латте · 260 ₽</option><option value="flat-white" >Флэт уайт · 270 ₽</option><option value="macchiato" >Макиато · 200 ₽</option><option value="raf" >Раф · 290 ₽</option><option value="mocha" >Мокко · 310 ₽</option><option value="iced-latte" >Айс-латте · 280 ₽</option><option value="glace" >Гляссе · 320 ₽</option></select></label><label>Количество<input type="number" name="quantity" value="1" min="1" max="10" required></label></div><label>Когда забрать<select name="pickup"><option>Как можно скорее</option><option>Через 15 минут</option><option>Через 30 минут</option></select></label><div class="order-row"><label>Как к вам обращаться<input name="name" maxlength="60" autocomplete="given-name" placeholder="Можно оставить пустым"></label><label>Контакт для ответа<input name="contact" maxlength="100" placeholder="Telegram или телефон, необязательно"></label></div><label>Комментарий<textarea name="note" maxlength="300" rows="2" placeholder="Например: без сахара"></textarea></label><label class="order-trap" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label><p id="coffee-order-total"></p><label class="order-consent"><input type="checkbox" name="consent" required><span>Отправляю демонстрационную заявку и указанные данные автору портфолио в Telegram. Для показа можно не указывать имя и контакт.</span></label><button type="submit" class="btn btn-primary">Отправить демо-заказ</button></form><p id="coffee-order-status" role="status" aria-live="polite"></p></dialog>
+</body>
+</html>

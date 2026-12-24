@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Амбра: один шрифт на весь сайт (Nunito, плавные скруглённые буквы).
+   Подключать ПОСЛЕ styles.css. Все размеры и начертания меняются здесь.
+   ========================================================================== */
+
+/* ---------- 1. Шрифт лежит у нас, не на сторонних серверах ---------- */
+/*@fonts-start*/
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;
+  src:url("./assets/fonts/nunito-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;
+  src:url("./assets/fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;
+  src:url("./assets/fonts/nunito-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito";font-style:italic;font-weight:200 1000;font-display:swap;
+  src:url("./assets/fonts/nunito-cyrillic-wght-italic.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Nunito";font-style:italic;font-weight:200 1000;font-display:swap;
+  src:url("./assets/fonts/nunito-latin-wght-italic.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/*@fonts-end*/
+
+/* Запасной шрифт с теми же метриками: текст не «прыгает», пока грузится Nunito */
+@font-face{font-family:"Nunito Fallback";src:local("Arial");
+  size-adjust:101.39%;ascent-override:99.71%;descent-override:34.82%;line-gap-override:0%}
+
+/* ---------- 2. Один шрифт во всех ролях ---------- */
+:root{
+  --font:"Nunito","Nunito Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:var(--font);      /* прежние имена переменных: заголовки, описания, подписи */
+  --sans:var(--font);
+
+  /* начертания */
+  --fw-text:450;            /* основной текст чуть плотнее обычного: легче читать по тёмному */
+  --fw-strong:700;          /* заголовки */
+  --fw-item:650;            /* названия напитков, подписи */
+
+  /* заголовки */
+  --fs-display:clamp(3.2rem,9vw,7rem);
+  --fs-wordmark:clamp(3.6rem,10vw,7.6rem);
+  --fs-title:clamp(2.2rem,3.5vw,3.3rem);
+  --fs-h2:clamp(2rem,3.2vw,2.9rem);
+  --fs-h3:1.75rem;
+  --fs-item:1.2rem;
+
+  /* описания: тот же шрифт, что и везде, но заметно крупнее */
+  --fs-lede:clamp(1.5rem,1.25rem + 0.6vw,1.85rem);
+  --fs-prose:clamp(1.35rem,1.2rem + 0.45vw,1.6rem);
+  --fs-body:1.2rem;
+  --lh-prose:1.5;
+
+  /* интерфейс */
+  --fs-ui:0.95rem;
+  --fs-ui-sm:0.88rem;
+  --fs-label:0.82rem;
+}
+
+body{font-weight:var(--fw-text)}
+
+/* ---------- 3. Заголовки ---------- */
+.stage-title h1{font-size:var(--fs-display);line-height:1;letter-spacing:-0.02em;font-weight:var(--fw-strong);text-wrap:balance}
+.wordmark{font-size:var(--fs-wordmark);line-height:1;letter-spacing:-0.02em;font-weight:var(--fw-strong);text-wrap:balance}
+.brand{font-size:1.4rem;font-weight:var(--fw-strong)}
+
+.r-title,.sheet-name,.r-cta h2{
+  font-size:var(--fs-title);line-height:1.12;letter-spacing:-0.015em;font-weight:var(--fw-strong);text-wrap:balance}
+.menu-title,.r-head h2,.pick-copy h3,.stats dd,
+.roast h1,.roast h2,.roast h3{font-weight:var(--fw-strong)}
+.menu-title,.r-head h2,.pick-copy h3,.stats dd{
+  font-size:var(--fs-h2);line-height:1.15;letter-spacing:-0.01em}
+.menu-title,.r-head h2,.pick-copy h3{text-wrap:balance}
+.r-title{font-weight:var(--fw-strong)}
+
+.origin h3,.timeline h3{font-size:var(--fs-h3);line-height:1.2;text-wrap:balance}
+.toc-t{font-size:1.5rem;font-weight:var(--fw-item);text-wrap:balance}
+.r-quote p{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.35;font-weight:600;text-wrap:balance}
+
+/* названия напитков, подписи */
+.card-label b,.tile-name,.perks b,.gallery figcaption{font-size:var(--fs-item);font-weight:var(--fw-item);line-height:1.2}
+.perks b{font-size:1.3rem}
+.find-list dd{font-size:clamp(1.25rem,1.1rem + 0.5vw,1.55rem);font-weight:600;line-height:1.3}
+.find-list dd span{font-size:1rem;font-weight:var(--fw-text)}
+.cup-name{font-size:2.6em;font-weight:var(--fw-strong)}
+.cup-sub{font-weight:var(--fw-strong)}
+
+/* ---------- 4. Описания: тем же шрифтом и крупнее ---------- */
+.lede{font-size:var(--fs-lede);line-height:1.5;letter-spacing:0;font-weight:var(--fw-text)}
+.sheet-text,.r-head p,.pick-copy > p:not(.pick-tone):not(.pick-use),.r-cta p{
+  font-size:var(--fs-prose);line-height:var(--lh-prose);letter-spacing:0;font-weight:var(--fw-text)}
+.origin-text,.timeline p,.r-note,.perks span{font-size:var(--fs-body);line-height:1.65}
+
+/* ---------- 5. Мелкий текст ---------- */
+.eyebrow,.stage-next,.card-label i,.sheet-meta dt,.mix-title,.origin-region,.origin dt,
+.pick-tone,.pick-facts dt,.badge,.find-list dt{font-size:var(--fs-label);font-weight:700}
+.eyebrow{letter-spacing:0.22em}
+.stage-next{letter-spacing:0.22em}
+.sheet-meta dt,.mix-title,.pick-tone,.find-list dt{letter-spacing:0.14em}
+.origin-region{letter-spacing:0.16em}
+
+.r-beans-marks b,.r-beans-legend b{font-size:0.8rem}
+.strength-word,.sheet-notes li,.origin-use,.stats dt,.r-foot,.r-beans-legend,.meters li,
+.pick-use,.origin dd,.pick-ticks button,.mix-legend li,.pill,.tile-row,.t-temp{font-size:var(--fs-ui)}
+.chips li,.toc-d{font-size:var(--fs-ui-sm)}
+
+/* ---------- 6. Цифры: цены, время, температуры не «пляшут» (у Nunito цифры ровные) ---------- */
+.card-label i,.t-temp,.t-time,.origin dd,.stats dd,.r-beans-marks b,.r-beans-legend b{
+  font-variant-numeric:tabular-nums}
+
+/* ---------- 7. Переносы в длинном тексте ---------- */
+p,dd,li,figcaption{text-wrap:pretty}
+
+/* ---------- 8. Телефон ---------- */
+@media (max-width:767px){
+  .menu-title{font-size:1.5rem}
+  .toc-t{font-size:1.3rem}
+  .tile-name{font-size:1.1rem}
+  .gallery figcaption{font-size:1rem}
+  .origin-text,.timeline p,.r-note,.perks span{font-size:1.12rem}
+  .strength-word{font-size:0.78rem}
+  .sheet-meta dt{letter-spacing:0.08em;font-size:0.75rem}
+  .sheet-meta dd{font-size:1rem}
+}
